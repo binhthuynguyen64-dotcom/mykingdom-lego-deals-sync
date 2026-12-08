@@ -1,0 +1,27 @@
+# Security & Credentials
+.env
+token.json
+token.json*
+credentials.json
+client_secret*.json
+*.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+*.log
+
+# Large media files & history logs
+output/videos/
+output/reports/history/
+*.mp4
+*.wav
+*.zip
+
+# Operating System
+.DS_Store
+Thumbs.db
+
