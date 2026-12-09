@@ -279,14 +279,19 @@ def render_blogger_html(products: list, updated_str: str) -> str:
 <!-- ====================================================================== -->
 <div id="myk-san-deal-root">
 <style>
-/* BLOGGER SOHO FULL WIDTH OVERRIDE */
+/* BLOGGER SOHO FULL WIDTH & MOBILE TOP WHITESPACE FIX */
+html, body {{
+    margin: 0 !important;
+    padding: 0 !important;
+}}
 #sidebar-wrapper, .sidebar-wrapper, aside, #sidebar,
 .widget.BlogArchive, .widget.Label, .widget.FeaturedPost,
 .widget.PopularPosts, .widget.Profile, #header-inner,
-.feed-links, .post-feeds, .blog-pager, #blog-pager {{
+.feed-links, .post-feeds, .blog-pager, #blog-pager,
+.post-header, .post-title, .entry-title, .post-footer {{
     display: none !important;
 }}
-.post-body, .post, .main, #main, .content-inner, .page_body,
+.post-outer, .post-body, .post, .main, #main, .main-inner, .content-inner, .page_body,
 .centered-top-container, .centered-bottom, .main-container,
 .main-content, #content, .content, .container, .wrapper {{
     max-width: 100% !important;
@@ -309,8 +314,9 @@ def render_blogger_html(products: list, updated_str: str) -> str:
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg-page);
     color: var(--text-dark);
-    padding-bottom: 48px;
-    line-height: 1.5;
+    margin: 0;
+    padding: 0 0 32px 0;
+    line-height: 1.45;
 }}
 #myk-san-deal-root * {{ box-sizing: border-box; }}
 
@@ -419,20 +425,24 @@ def render_blogger_html(products: list, updated_str: str) -> str:
     background: #FFE033;
 }}
 @media (max-width: 768px) {{
-    .myk-hero {{ padding: 32px 16px 36px; border-radius: 0 0 20px 20px; }}
-    .myk-hero-title {{ font-size: 24px; }}
-    .myk-hero-desc {{ font-size: 14px; }}
+    .myk-hero {{ padding: 20px 14px 22px; border-radius: 0 0 16px 16px; margin-bottom: 14px; }}
+    .myk-badge-official {{ font-size: 11px; padding: 4px 12px; margin-bottom: 10px; }}
+    .myk-hero-title {{ font-size: 21px; margin-bottom: 8px; }}
+    .myk-hero-desc {{ font-size: 13px; margin-bottom: 12px; }}
+    .myk-hero-meta {{ gap: 6px; margin-bottom: 14px; }}
+    .myk-meta-pill {{ font-size: 11.5px; padding: 4px 10px; }}
+    .myk-hero-cta {{ font-size: 14px; padding: 11px 20px; border-radius: 10px; }}
 }}
 
-/* EVENT CARDS (3 CỘT - ĐÃ BỎ FREESHIP & HỎA TỐC) */
+/* EVENT CARDS (2 CỘT GỌN NHẸ - CHỈ DÙNG LINK THỰC TẾ, KHÔNG BỊA VOUCHER) */
 .myk-event-grid {{
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-bottom: 24px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
 }}
-@media (max-width: 768px) {{
-    .myk-event-grid {{ grid-template-columns: 1fr; }}
+@media (max-width: 640px) {{
+    .myk-event-grid {{ grid-template-columns: 1fr; gap: 10px; }}
 }}
 .myk-event-card {{
     background: #FFFFFF;
@@ -585,6 +595,14 @@ def render_blogger_html(products: list, updated_str: str) -> str:
 }}
 @media (max-width: 1100px) {{ .myk-grid {{ grid-template-columns: repeat(3, 1fr); }} }}
 @media (max-width: 768px) {{ .myk-grid {{ grid-template-columns: repeat(2, 1fr); gap: 10px; }} }}
+@media (max-width: 480px) {{
+    .myk-container {{ padding: 0 10px; }}
+    .myk-grid {{ grid-template-columns: repeat(2, 1fr); gap: 8px; }}
+    .myk-card-body {{ padding: 10px 8px; }}
+    .myk-product-title {{ font-size: 12.5px !important; line-height: 1.35 !important; }}
+    .myk-sale-price {{ font-size: 15px !important; }}
+    .myk-cta-btn {{ padding: 8px 10px !important; font-size: 12px !important; }}
+}}
 
 .myk-card {{
     background: #FFFFFF;
@@ -656,12 +674,8 @@ def render_blogger_html(products: list, updated_str: str) -> str:
     font-weight: 700;
     color: var(--text-dark);
     margin: 0 0 8px 0;
-    line-height: 1.35;
-    height: 38px;
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
+    line-height: 1.4;
+    word-break: break-word;
 }}
 .myk-badge-list {{
     display: flex;
@@ -825,7 +839,7 @@ def render_blogger_html(products: list, updated_str: str) -> str:
 </section>
 
 <div class="myk-container">
-    <!-- EVENT & VOUCHER CARDS -->
+    <!-- EVENT CARDS (GỌN NHẸ, KHÔNG BỊA VOUCHER) -->
     <div class="myk-event-grid">
         <div class="myk-event-card">
             <div>
@@ -840,27 +854,13 @@ def render_blogger_html(products: list, updated_str: str) -> str:
 
         <div class="myk-event-card">
             <div>
-                <span class="myk-event-badge" style="background:#DBEAFE; color:#1E40AF;">🧱 BỘ SƯU TẬP MỚI</span>
+                <span class="myk-event-badge" style="background:#DBEAFE; color:#1E40AF;">🧱 BỘ SƯU TẬP LEGO</span>
                 <h3 class="myk-event-title">Tất Cả Dòng LEGO</h3>
                 <p class="myk-event-desc">Đầy đủ các bộ từ Duplo cho bé nhỏ đến Technic & Icons cho người sưu tầm.</p>
             </div>
             <a href="{build_affiliate_url('https://www.mykingdom.com.vn/collections/lego')}" target="_blank" rel="nofollow noopener" class="myk-cta-btn" style="background:#0055BF;">
                 Xem Bộ Sưu Tập <i class="fa-solid fa-arrow-right"></i>
             </a>
-        </div>
-
-        <div class="myk-event-card">
-            <div>
-                <span class="myk-event-badge" style="background:#FEF3C7; color:#92400E;">🎁 MÃ GIẢM 50K</span>
-                <h3 class="myk-event-title">Voucher Độc Quyền</h3>
-                <p class="myk-event-desc">Áp dụng giảm thêm 50.000đ cho đơn hàng LEGO từ 699K tại bước thanh toán.</p>
-            </div>
-            <div class="myk-coupon-box">
-                <span class="myk-coupon-code">MYK50K</span>
-                <button class="myk-coupon-btn" onclick="copyCouponCode('MYK50K')">
-                    <i class="fa-regular fa-copy"></i> Sao chép
-                </button>
-            </div>
         </div>
     </div>
 
@@ -1046,8 +1046,6 @@ function renderGrid() {{
         const discountHtml = p.discount_pct > 0 ? `<span class="myk-discount-tag">-${{p.discount_pct}}%</span>` : '';
         const compareHtml = p.compare_at_price > p.price ? `<span class="myk-compare-price">${{formatVND(p.compare_at_price)}}</span>` : '';
         const saveHtml = p.compare_at_price > p.price ? `<div class="myk-save-amount">Tiết kiệm ${{formatVND(p.compare_at_price - p.price)}}</div>` : '';
-        const badges = p.promo_tags.map(t => `<span class="myk-mini-badge">${{t}}</span>`).join('');
-        const ageGenderBadge = `<span class="myk-age-badge">${{AGE_LABELS[p.age_group] || ''}} • ${{GENDER_LABELS[p.gender] || ''}}</span>`;
 
         return `
         <div class="myk-card">
@@ -1059,10 +1057,8 @@ function renderGrid() {{
             <div class="myk-card-body">
                 <div class="myk-sku-row">
                     <span>MÃ: ${{p.sku}}</span>
-                    <span>CÒN HÀNG</span>
                 </div>
-                <h3 class="myk-product-title" title="${{p.title}}">${{p.title}}</h3>
-                <div class="myk-badge-list">${{badges}}${{ageGenderBadge}}</div>
+                <h3 class="myk-product-title">${{p.title}}</h3>
                 <div class="myk-price-row">
                     <div>
                         <span class="myk-sale-price">${{formatVND(p.price)}}</span>
